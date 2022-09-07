@@ -75,8 +75,8 @@ import SwiftUI
 import AlertState
 
 struct ContentView: View {
-//    @State var alertState: SystemAlert?
-    // or...
+//   @State var alertState: SystemAlert?
+//   or...
      @AlertState<SystemAlert> var alertState
 
     var body: some View {
