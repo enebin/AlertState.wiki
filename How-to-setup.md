@@ -2,6 +2,9 @@
 So, how to setup?
 There're two ways to show alert. Let's look into them one by one.
 
+
+
+> **Don't forget to import `AlertState`!**
 ## AlertType
 
 First of all, you can make an `enum` containing some alerts you use in your project.
@@ -52,7 +55,7 @@ extension SystemAlert: AlertType {
     }
 }
 ```
-The `AlertButton` works as a bridge between you and `alert`'s button of SwiftUI. You can pass an empty array if you don't want to show any buttons but a default 'OK' button.
+The `AlertButton` works as a bridge between you and `alert`'s button of SwiftUI. You should pass an empty array if you don't want to show any buttons but a default 'OK' button.
 
 ### Adopt Identifiable
 You should adopt `Identifiable` to use package's `showAlert` method. 
@@ -63,15 +66,18 @@ extension SystemAlert: Identifiable {
     }
 }
 ```
-How to make it `Identifiable` is depends on you. 
+How to make it `Identifiable` depends on you. 
 
 
 Now you're all ready to use `SystemAlert` in your views.
 ``` Swift
+import SwiftUI
+import AlertState
+
 struct ContentView: View {
-//    @State var alertState: AlertTypes?
+//    @State var alertState: SystemAlert?
     // or...
-     @AlertState<AlertTypes> var alertState
+     @AlertState<SystemAlert> var alertState
 
     var body: some View {
         VStack(spacing: 30) {
@@ -97,7 +103,7 @@ struct ContentView: View {
     }
 }
 ```
-One thing you should keep in mind is you have to set your `SystemAlert` type value optional. Or you can just use `@AlertState` property wrapper which is offered by package and also highly recommended way. 
+One thing you should keep in mind is you have to set your `SystemAlert` type value **optional**. Or you can just use `@AlertState` property wrapper which is offered by package and also highly recommended way. 
 
 
 ## MultiButtonAlertType (iOS 15~)
@@ -130,11 +136,11 @@ extension SystemAlert: Equatable {
     }
 }
 ```
-How to make it `Equatable` is depends on you. 
+How to make it `Equatable` depends on you. 
 
 
 ## Notes
-However, for some cases, the number of buttons can be different from your expectaion. It's because of Apple's policies related to alert window. Three main cases are:
+However, for some cases, the number of buttons can be different from your expectaion. It's because of Apple's policies related to alert window. There are three main cases:
 1. There only has to be one cancel button in alert window
 2. Cancel button’s position is fixed
 3. Adding destructive button always adds cancel button too
