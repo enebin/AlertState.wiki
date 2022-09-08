@@ -21,26 +21,31 @@ enum SystemAlert {
 To turn each of them into suitable form for SwiftUI's `alert` method, we should make them conform to the protocol `AlertType`. For example, 
 
 ``` Swift
-extension SystemAlert: AlertType {    
+extension SystemAlert: AlertType {
     var title: String {
+        switch self {
         case .warning:
             return "Warning!"
         case .errorHappend:
             return "Serious error"
         case .retry:
             return "Retry?"
+        }
     }
     
     var message: String? {
+        switch self {
         case .warning:
             return "A minor error has happend!"
         case .errorHappend(let error, _):
             return error.localizedDescription
         case .retry:
             return nil
+        }
     }
-
+    
     var alertButtons: [AlertButton] {
+        switch self {
         case .warning:
             return []
         case .errorHappend(_, let dismissAction):
@@ -52,6 +57,7 @@ extension SystemAlert: AlertType {
                 AlertButton("Close", role: .cancel, action: primaryAction),
                 AlertButton("retry", action: secondaryAction)
             ]
+        }
     }
 }
 ```
