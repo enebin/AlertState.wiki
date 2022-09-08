@@ -120,14 +120,17 @@ extension SystemAlert: MultiButtonAlertType {
     // ...
 
     var alertButtons: [AlertButton] {
-        case .retry(let primaryAction, let secondaryAction):
+        switch self {
+        // ...
+
+        case .multipleChoices:
             return [
-                AlertButton("button 1", action: secondaryAction)
-                AlertButton("button 2", action: secondaryAction)
-                AlertButton("button 3", action: secondaryAction)
-                AlertButton("button 4", action: secondaryAction)
+                AlertButton("button 1")
+                AlertButton("button 2")
+                AlertButton("button 3")
+                AlertButton("button 4")
             ]
-    }
+        }
 
     // ...
 }
