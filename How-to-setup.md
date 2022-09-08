@@ -136,7 +136,7 @@ extension SystemAlert: MultiButtonAlertType {
 }
 ```
 
-### Adopt Equatable
+### Conform Equatable
 Must conform to 'Equatable' to satisfy conformance for 'MultiButtonAlertType'
 ``` Swift
 extension SystemAlert {
