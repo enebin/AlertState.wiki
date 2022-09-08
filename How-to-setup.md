@@ -125,9 +125,9 @@ extension SystemAlert: MultiButtonAlertType {
 
         case .multipleChoices:
             return [
-                AlertButton("button 1")
-                AlertButton("button 2")
-                AlertButton("button 3")
+                AlertButton("button 1"),
+                AlertButton("button 2"),
+                AlertButton("button 3"),
                 AlertButton("button 4")
             ]
         }
