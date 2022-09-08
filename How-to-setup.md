@@ -63,10 +63,10 @@ extension SystemAlert: AlertType {
 ```
 The `AlertButton` works as a bridge between you and `alert`'s button of SwiftUI. You should pass an empty array if you don't want to show any buttons but a default 'OK' button.
 
-### Adopt Identifiable
-You should adopt `Identifiable` to use package's `showAlert` method. 
+### Conform Identifiable
+Must conform to 'Identifiable' to satisfy conformance for 'AlertType'
 ``` Swift
-extension SystemAlert: Identifiable {
+extension SystemAlert {
     var id: String {
         return title
     }
@@ -137,9 +137,9 @@ extension SystemAlert: MultiButtonAlertType {
 ```
 
 ### Adopt Equatable
-You should adopt `Equatable` to use package's `showAlert` method. 
+Must conform to 'Equatable' to satisfy conformance for 'MultiButtonAlertType'
 ``` Swift
-extension SystemAlert: Equatable {
+extension SystemAlert {
     static func == (lhs: SystemAlert, rhs: SystemAlert) -> Bool {
         return lhs.title == rhs.title
     }
