@@ -149,7 +149,7 @@ How to make it `Equatable` depends on you.
 
 
 ## Notes
-However, for some cases, the number of buttons can be different from your expectaion. It's because of Apple's policies related to alert window. There are three main cases:
+However, for some cases, the number of buttons can be different from your expectation. It's because of Apple's policies related to alert window. There're three known cases:
 1. There only has to be one cancel button in alert window
 2. Cancel button’s position is fixed
 3. Adding destructive button always adds cancel button too
